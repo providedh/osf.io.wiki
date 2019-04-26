@@ -40,11 +40,12 @@ alternatively you can start it manually when needed using:
 `# systemctl start docker`  
   
 ## Setting up osf.io project files  
-* Clone osf repository to chosen directory:  
+* Clone osf repository to chosen directory and go into it:  
 ```
 $ mkdir your_dir_name
 $ cd your_dir_name
 $ git clone https://github.com/providedh/osf.io
+$ cd osf.io
 ```  
 * Note: to recreate the container, e.g. after making changes to code it executes or changing some configurations, you need to run:  
 `docker-compose up --force-recreate --no-deps <container_name>`  
@@ -54,7 +55,6 @@ in osf.io directory.
 ```
 $ cp ./website/settings/local-dist.py ./website/settings/local.py
 $ cp ./api/base/settings/local-dist.py ./api/base/settings/local.py
-$ cp ./docker-compose-dist.override.yml ./docker-compose.override.yml
 $ cp docker-compose.linux.yml docker-compose.override.yml
 ```  
 
@@ -107,6 +107,43 @@ to confirm your email address, you'll have to search in logs for contents of ema
 `docker-compose up --force-recreate --no-deps <container_name>`
 * run migrations:
 `docker-compose run --rm web python manage.py migrate`
+  
+  
+# Preparing debug environment in PyCharm
+1. At first install PyCharm by installing Jetbrains Toolbox:
+  `# pacman -S jetbrains-toolbox`
+and installing PyCharm Professional within it.
 
+2. Start Pycharm and open osf.io directory as a project.  
+  you'll need to wait some time for PyCharm to index files and update its project files.
+
+3. Prepare virtualenv
+  * go to settings -≥ project settings -> project interpreter  
+  * in interpreter selection open "Show All"
+  * on the right side click plus icon
+  * on the left side select _docker compose_
+  * in service section select __web__
+  * approve with _OK_
+  * select newly added env
+  * add path mapping from [local] osf.io directory to [remote] _/code_ directory
+  * apply changes – PyCharm might take a few minutes to update skeletons
+
+4. Add debug configuration
+  * in upper-right part of the manu click "Add Configuration"
+  * (OPTIONAL) to conveniently manage docker containers and easily access logs create "docker-compose" configuration with following specs:  
+
+  ![](https://i.ibb.co/YfTXJJ0/Zrzut-ekranu-z-2019-04-26-11-40-42.png)
+
+  * create "Python Remote Debug" configuration, changing port to 11000 and setting path mapping like above in venv creation:  
+![](https://i.ibb.co/sw3DR3h/Zrzut-ekranu-z-2019-04-26-11-54-05.png)
+
+  For this debug configuration to work you have to uncomment line  
+  `WEB_REMOTE_DEBUG=192.168.168.167:11000` in _docker-compose.env_  
+  next few lines contains analogous entries for other services. Setup of those is the same as described, only the port number has to be adjusted according to port in debug entry.
+
+  To debug container, run debug configuration before running docker configuration or starting docker containers from terminal.
+
+  
+  
 
 

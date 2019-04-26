@@ -42,9 +42,9 @@ alternatively you can start it manually when needed using:
 ## Setting up osf.io project files  
 * Clone osf repository to chosen directory:  
 ```
-mkdir your_dir_name
-cd your_dir_name
-git clone https://github.com/providedh/osf.io
+$ mkdir your_dir_name
+$ cd your_dir_name
+$ git clone https://github.com/providedh/osf.io
 ```  
 * Note: to recreate the container, e.g. after making changes to code it executes or changing some configurations, you need to run:  
 `docker-compose up --force-recreate --no-deps <container_name>`  

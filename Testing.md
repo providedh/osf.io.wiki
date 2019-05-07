@@ -1,5 +1,5 @@
 # Testing osf.io
-To run tests for osf.io, go to osf.io directory, and run 
+To run tests for osf.io, go to osf.io directory, and run   
 `docker-compose run --rm web invoke test`
   
   

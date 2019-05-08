@@ -53,3 +53,18 @@ and reboot, to load any changed kernel modules.
 * If you want use `docker` without `sudo`, add your user to `docker` group:
 
       $ sudo usermod -aG docker $USER
+
+* If you want to docker start on boot:
+
+      $ sudo systemctl enable docker
+
+  Alternatively you can turn this off this behavior by:
+
+      $ sudo systemctl disable docker
+
+  and start `docker` manually:
+
+      $ systemctl start docker
+
+## Installing docker-compose
+

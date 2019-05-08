@@ -1,17 +1,23 @@
-In this article we'll come trough setup of programming environment for osf.io on Ubuntu Linux.
+In this article we'll come trough setup of programming environment for osf.io on Ubuntu Linux (18.04 LTS x64).
 
 Make sure you use a LTS version of Ubuntu, according to https://docs.docker.com/install/linux/docker-ce/ubuntu/#prerequisites
 
-Before installing any new packets, it is recommended to perform full system update and reboot, to load any changed kernel modules.
+Before installing any new packets, it is recommended to perform full system update:
 
-## Installing docker
+    $ sudo apt-get update
+    $ sudo apt-get upgrade
+
+and reboot, to load any changed kernel modules.
+
+## Installing Docker CE
+
 * Update the `apt` package index:
 
       $ sudo apt-get update
 
 * Install packages to allow `apt` to use a repository over HTTPS:
 
-      sudo apt-get install apt-transport-https ca-certificates curl gnupg-agent software-properties-common
+      $ sudo apt-get install apt-transport-https ca-certificates curl gnupg-agent software-properties-common
 
 * Add Docker's official GPG key:
 
@@ -25,3 +31,25 @@ Before installing any new packets, it is recommended to perform full system upda
             9DC8 5822 9FC7 DD38 854A  E2D8 8D81 803C 0EBF CD88
       uid           [ unknown] Docker Release (CE deb) <docker@docker.com>
       sub   rsa4096 2017-02-22 [S]
+
+* Set up Docker's `stable` repository:
+
+      $ sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
+
+* Update the `apt` package index with new repository:
+
+      $ sudo apt-get update
+
+* Install Docker CE and containerd:
+
+      $ sudo apt-get install docker-ce docker-ce-cli containerd.io
+
+* Verify that Docker CE is installed correctly by running the `hello-world` image:
+
+      $ sudo docker run hello-world
+
+### Optional
+
+* If you want use `docker` without `sudo`, add your user to `docker` group:
+
+      $ sudo usermod -aG docker $USER

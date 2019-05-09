@@ -81,3 +81,41 @@ Based on: https://docs.docker.com/compose/install/
 * Verify that Docker Compose is installed correctly:
 
       $ docker-compose --version
+
+## Loopback configuration
+
+* Create _/etc/systemd/network/loopback-alias.network_ with following lines:
+
+      [Match]
+      Name=lo
+      
+      [Network]
+      
+      [Address]
+      Label=lo:1
+      Address=192.168.168.167/32
+      
+      [Route]
+
+* Enable systemd-networkd service:
+
+      $ sudo systemctl enable systemd-networkd.service
+
+## Setting up osf.io project files
+
+* Go to chosen directory and clone repository to it:
+
+      $ mkdir your_dir_name
+      $ cd your_dir_name
+      $ git clone https://github.com/providedh/osf.io
+
+* Go to osf.io directory:
+
+      $ cd osf.io
+
+* Create initial settings for osf and osf api:
+
+      $ cp ./website/settings/local-dist.py ./website/settings/local.py
+      $ cp ./api/base/settings/local-dist.py ./api/base/settings/local.py
+      $ cp docker-compose.linux.yml docker-compose.override.yml
+

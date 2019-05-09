@@ -10,6 +10,7 @@ Before installing any new packets, it is recommended to perform full system upda
 and reboot, to load any changed kernel modules.
 
 ## Installing Docker CE
+Based on: https://docs.docker.com/install/linux/docker-ce/ubuntu/
 
 * Update the `apt` package index:
 
@@ -54,7 +55,7 @@ and reboot, to load any changed kernel modules.
 
       $ sudo usermod -aG docker $USER
 
-* If you want to docker start on boot:
+* If you want to `docker` start on boot:
 
       $ sudo systemctl enable docker
 
@@ -67,4 +68,16 @@ and reboot, to load any changed kernel modules.
       $ systemctl start docker
 
 ## Installing docker-compose
+Based on: https://docs.docker.com/compose/install/
 
+* Download the current stable release of Docker Compose:
+
+      $ sudo curl -L "https://github.com/docker/compose/releases/download/1.24.0/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+
+* Apply executable permissions to the binary:
+
+      $ sudo chmod +x /usr/local/bin/docker-compose
+
+* Verify that Docker Compose is installed correctly:
+
+      $ docker-compose --version

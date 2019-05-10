@@ -215,7 +215,7 @@ With this configuration you will use environment inside Docker instead Python vi
 
 * Add debug configuration:
   * In upper-right part of the PyCharm click `Add Configuration...`
-    * Click `+` in top-left corner → `Docker` → `Docker-compose`
+    * Click `+` in top-left corner → `Python Remote Debug`
     * In `Compose file(s)` field enter `./docker-compose.yml; ./docker-compose.override.yml;` in given order
     * In 'Service(s)' enter `web, api, worker`
 
@@ -223,6 +223,9 @@ With this configuration you will use environment inside Docker instead Python vi
 * Add configuration with logs preview directly in PyCharm:
   * In upper-right part of the PyCharm click `Edit Configurations...`
     * Click `+` in top-left corner → `Docker` → `Docker-compose`
-    * In `Compose file(s)` field enter `./docker-compose.yml; ./docker-compose.override.yml;` in given order
-    * In 'Service(s)' enter `web, api, worker`
-    * Click `OK`
+    * In `Port` field enter `11000`
+    * Click on folder icon in `Path mappings` section
+      * On the right side click `+`
+        * In `local Path` enter path to osf.io project folder
+        * In `Remote Path` enter `/code`
+        * Click `OK`

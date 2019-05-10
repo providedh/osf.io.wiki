@@ -179,3 +179,36 @@ Based on: https://docs.docker.com/compose/install/
       web_1               |     http://localhost:5000/confirm/5dmqg/4cbbyl5uXnccSb2So5c3NIIG98FHSA/<br>
 
 * Copy-paste this URL on your browser. Your account is registered and ready to be used.
+
+## Preparing debug environment in PyCharm
+With this configuration you will use environment inside Docker instead Python virtual environments.
+
+* Install PyCharm Professional via snap:
+
+      sudo snap install pycharm-professional --classic
+
+* Run PyCharm and open osf.io directory as a project.
+
+  _NOTE: You'll need to wait some time for PyCharm to index files and update its project files._
+
+* Prepare virtual environment:
+  * Go to `File` → `Settings` → `Project: osf.io` → `Project interpreter`
+    * From `Project Interpreter` dropdown menu `select Show All...`
+      * On the right side click `+`
+        * On the left side select `Docker Compose`
+        * In `Server` section click `New...`
+          * In `Name` field enter _Docker_
+          * Select `Unix socket`
+          * Click `OK`
+        * In `Service` section select `web`
+        * Click `OK`
+      * Select newly added interpreter
+      * Click `OK`
+    * Click on folder icon in `Path mappings` section
+      * On the right side click `+`
+        * In `local Path` enter path to osf.io project folder
+        * In `Remote Path` enter `/code`
+        * Click `OK`
+      * Click `OK`
+
+  _NOTE: PyCharm might take a few minutes to update skeletons_

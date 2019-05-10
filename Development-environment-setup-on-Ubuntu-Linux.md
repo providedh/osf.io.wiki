@@ -212,3 +212,11 @@ With this configuration you will use environment inside Docker instead Python vi
       * Click `OK`
 
   _NOTE: PyCharm might take a few minutes to update skeletons_
+
+### Optional
+* Add configuration with logs:
+  * In upper-right part of the PyCharm click `Add Configuration...`
+    * Click `+` in top-left corner → `Docker` → `Docker-compose`
+    * In `Compose file(s)` field enter `./docker-compose.yml; ./docker-compose.override.yml;` in given order
+    * In 'Service(s)' enter `web, api, worker`
+    * Click `OK`

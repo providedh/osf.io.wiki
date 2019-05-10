@@ -119,3 +119,63 @@ Based on: https://docs.docker.com/compose/install/
       $ cp ./api/base/settings/local-dist.py ./api/base/settings/local.py
       $ cp docker-compose.linux.yml docker-compose.override.yml
 
+## Prepare application runtime
+
+* Make sure that your `.docker-compose.env` file have commented this lines:
+
+      #WEB_REMOTE_DEBUG=192.168.168.167:11000
+      #API_REMOTE_DEBUG=192.168.168.167:12000
+      #WORKER_REMOTE_DEBUG=192.168.168.167:13000
+
+* Pull docker images of services osf depends on:
+
+      $ docker pull providedh/waterbutler:develop
+      $ docker pull providedh/modular-file-renderer:develop
+
+* Run containers configured to install various requirements to osf and other containers:
+
+      $ docker-compose up requirements mfr_requirements wb_requirements
+
+* Start core components services (detached):
+
+      $ docker-compose up -d elasticsearch postgres mongo rabbitmq
+
+* Remove your existing node_modules and start the assets watcher (detached):
+
+      $ rm -Rf ./node_modules
+      $ docker-compose up -d assets
+      $ docker-compose up -d admin_assets
+
+  _NOTE: The first time the assets container is run it will take Webpack/NPM up to 15 minutes to compile resources. When you see the BowerJS build occurring it is likely a safe time to move forward with starting the remaining containers._
+
+* Start the services (detached):
+
+      $ docker-compose up -d mfr wb fakecas sharejs
+
+* Run django migrations:
+
+      docker-compose run --rm web python manage.py migrate
+
+* Start osf.io web and api server:
+
+      docker-compose up -d worker web api admin
+
+  Now the OSF page is available at http://localhost:5000.
+
+## Registering an account
+
+* Go to the OSF page at http://localhost:5000.
+
+* Run logs preview for osf:
+
+      $ docker-compose logs -f --tail 1000 web
+
+* Sign up for an account using the corresponding button on the home page.
+
+* Find in logs the following:
+
+      web_1               |     Please verify your email address by visiting this link:<br>
+      web_1               |     <br>
+      web_1               |     http://localhost:5000/confirm/5dmqg/4cbbyl5uXnccSb2So5c3NIIG98FHSA/<br>
+
+* Copy-paste this URL on your browser. Your account is registered and ready to be used.

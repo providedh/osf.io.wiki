@@ -122,6 +122,8 @@ $ docker pull providedh/modular-file-renderer:develop
     * in interpreter selection open "Show All"  
     * on the right side click plus icon  
     * on the left side select _docker compose_  
+    * in Server section click New...  
+    * in Name field enter _Docker_, select _Unix socket_ and click _OK_  
     * in service section select __web__  
     * approve with _OK_  
     * select newly added env  

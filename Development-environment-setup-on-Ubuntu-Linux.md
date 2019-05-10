@@ -127,6 +127,21 @@ Based on: https://docs.docker.com/compose/install/
       #API_REMOTE_DEBUG=192.168.168.167:12000
       #WORKER_REMOTE_DEBUG=192.168.168.167:13000
 
+* Make sure that your `docker-compose.linux.yml`, `docker-compose.override.yml` and `docker-compose-dist-override.yml` files have commented section:
+
+      #  wb:
+      #    volumes:
+      #      - ../waterbutler:/code
+      #
+      #  wb_worker:
+      #    volumes:
+      #      - ../waterbutler:/code
+      #
+      #  wb_requirements:
+      #    volumes:
+      #      - ../waterbutler:/code
+
+
 * Pull docker images of services osf depends on:
 
       $ docker pull providedh/waterbutler:develop

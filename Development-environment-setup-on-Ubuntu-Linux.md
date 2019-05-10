@@ -229,3 +229,20 @@ With this configuration you will use environment inside Docker instead Python vi
         * In `local Path` enter path to osf.io project folder
         * In `Remote Path` enter `/code`
         * Click `OK`
+
+## Tips
+* If you want to use Docker image of Waterbutler, make sure you have in files `docker-compose.linux.yml` and `docker-compose-dist-override.yml` commented section:
+
+      #  wb:
+      #    volumes:
+      #      - ../waterbutler:/code
+      #
+      #  wb_worker:
+      #    volumes:
+      #      - ../waterbutler:/code
+      #
+      #  wb_requirements:
+      #    volumes:
+      #      - ../waterbutler:/code
+
+  Alternatively you can use local copy of Waterbutler code. You can make this by uncomment this section in mentioned files.

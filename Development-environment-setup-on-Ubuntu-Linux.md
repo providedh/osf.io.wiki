@@ -246,9 +246,21 @@ With this configuration you will use environment inside Docker instead Python vi
         * Click `OK`
 
 ## Tips
+* If you want see logs of specific container, use:
+
+      docker-compose logs -f --tail 1000 <container_name>
+
+* If you want recreate all Docker images, use:
+
+      docker-compose up -d --force-recreate elasticsearch postgres mongo rabbitmq assets admin_assets mfr wb fakecas sharejs worker web api admin
+
 * If you want to use debug configuration in PyCharm, you need in `docker-compose.env` file uncomment line:
 
-      WEB_REMOTE_DEBUG=192.168.168.167:11000
+      WEB_REMOTE_DEBUG=192.168.168.167:11000 
+
+  and recreate `web` container:
+
+      docker-compose up -d --force-recreate web
 
 * If you want to use local code of Waterbutler instead Docker image, make sure that your `docker-compose.linux.yml`, `docker-compose.override.yml` and `docker-compose-dist-override.yml` files have uncommented section:
 
@@ -264,3 +276,6 @@ With this configuration you will use environment inside Docker instead Python vi
       #    volumes:
       #      - ../waterbutler:/code
 
+  and recreate `web` container:
+
+      docker-compose up -d --force-recreate web

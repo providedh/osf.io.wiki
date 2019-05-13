@@ -246,7 +246,11 @@ With this configuration you will use environment inside Docker instead Python vi
         * Click `OK`
 
 ## Tips
-* If you want to use Docker image of Waterbutler, make sure you have in files `docker-compose.linux.yml` and `docker-compose-dist-override.yml` commented section:
+* If you want to use debug configuration in PyCharm, you need in `docker-compose.env` file uncomment line:
+
+      WEB_REMOTE_DEBUG=192.168.168.167:11000
+
+* If you want to use local code of Waterbutler instead Docker image, make sure that your `docker-compose.linux.yml`, `docker-compose.override.yml` and `docker-compose-dist-override.yml` files have uncommented section:
 
       #  wb:
       #    volumes:
@@ -260,4 +264,3 @@ With this configuration you will use environment inside Docker instead Python vi
       #    volumes:
       #      - ../waterbutler:/code
 
-  Alternatively you can use local copy of Waterbutler code. You can make this by uncomment this section in mentioned files.

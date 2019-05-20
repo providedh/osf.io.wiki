@@ -226,7 +226,7 @@ With this configuration you will use environment inside Docker instead Python vi
 * Add debug configuration:
   * In upper-right part of the PyCharm click `Add Configuration...`
     * Click `+` in top-left corner → `Python Remote Debug`
-    * In `Port` field enter `15000`
+    * In `Port` field enter `11000`
     * Click on folder icon in `Path mappings` section
       * On the right side click `+`
         * In `local Path` enter path to osf.io project folder

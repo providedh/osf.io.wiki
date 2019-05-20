@@ -202,6 +202,7 @@ With this configuration you will use environment inside Docker instead Python vi
   _NOTE: You'll need to wait some time for PyCharm to index files and update its project files._
 
 * Prepare virtual environment:
+
   * Go to `File` → `Settings` → `Project: osf.io` → `Project interpreter`
     * From `Project Interpreter` dropdown menu `select Show All...`
       * On the right side click `+`
@@ -236,14 +237,16 @@ With this configuration you will use environment inside Docker instead Python vi
 
 ### Optional
 * Add configuration with logs preview directly in PyCharm:
+
   * In upper-right part of the PyCharm click `Edit Configurations...`
     * Click `+` in top-left corner → `Docker` → `Docker-compose`
-    * In `Port` field enter `11000`
-    * Click on folder icon in `Path mappings` section
-      * On the right side click `+`
-        * In `local Path` enter path to osf.io project folder
-        * In `Remote Path` enter `/code`
+    * In `Compose Fise(s)` section click folder icon
+      * Click `+` in top-right corner
+        * Select `docker-compose.yml` and `docker-compose.override.yml` (in this order)
         * Click `OK`
+      * Click `OK`
+    * In `Services` section click folder icon and select `web`, `api`, `worker`
+    * Click `OK`
 
 ## Tips
 * If you want see logs of specific container, use:

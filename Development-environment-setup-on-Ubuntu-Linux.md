@@ -84,22 +84,17 @@ Based on: https://docs.docker.com/compose/install/
 
 ## Loopback configuration
 
-* Create _/etc/systemd/network/loopback-alias.network_ with following lines:
+* Edit _/etc/network/interfaces_ according to this:
 
-      [Match]
-      Name=lo
+      auto lo lo:0
+      iface lo inet loopback
       
-      [Network]
-      
-      [Address]
-      Label=lo:1
-      Address=192.168.168.167/32
-      
-      [Route]
+      iface lo:0 inet static
+        address 192.168.168.167
+        netmask 255.255.255.255
+        network 192.168.168.167
 
-* Enable systemd-networkd service:
-
-      $ sudo systemctl enable systemd-networkd.service
+  and reboot.
 
 ## Setting up osf.io project files
 
@@ -231,8 +226,13 @@ With this configuration you will use environment inside Docker instead Python vi
 * Add debug configuration:
   * In upper-right part of the PyCharm click `Add Configuration...`
     * Click `+` in top-left corner → `Python Remote Debug`
-    * In `Compose file(s)` field enter `./docker-compose.yml; ./docker-compose.override.yml;` in given order
-    * In 'Service(s)' enter `web, api, worker`
+    * In `Port` field enter `15000`
+    * Click on folder icon in `Path mappings` section
+      * On the right side click `+`
+        * In `local Path` enter path to osf.io project folder
+        * In `Remote Path` enter `/code`
+        * Click `OK`
+      * Click `OK`
 
 ### Optional
 * Add configuration with logs preview directly in PyCharm:
